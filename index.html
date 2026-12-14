@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self' https://servicebus2.caixa.gov.br https://*.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Resultados atualizados das loterias brasileiras: Mega-Sena, Lotofácil, Quina e mais. Site informativo, sem venda de apostas.">
+<title>Jogos da Loterias Brasileira — Resultados Atualizados</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300a651'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E7%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topo">
+  <div class="container topo-interno">
+    <a class="logo" href="./" aria-label="Jogos da Loterias Brasileira">
+      <span class="logo-bola">7</span>
+      <span>Jogos da Loterias<br><strong>Brasileira</strong></span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#resultados">Resultados</a>
+      <a href="#conferidor">Conferidor</a>
+      <a href="#gerador">Gerador</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="termos.html">Termos</a>
+    </nav>
+    <button id="btn-login" class="btn btn-claro" type="button">Entrar</button>
+  </div>
+</header>
+
+<div class="aviso">
+  <div class="container">
+    Site <strong>informativo e independente</strong>. Não somos a Caixa Econômica Federal e não vendemos apostas.
+    Para apostar e pagar com Pix, use somente o canal oficial.
+    <a href="https://loteriasonline.caixa.gov.br/" target="_blank" rel="noopener noreferrer">Apostar no site oficial da Caixa</a>
+  </div>
+</div>
+
+<main class="container">
+  <section class="hero">
+    <p class="selo">+18 · Jogue com responsabilidade</p>
+    <h1>Resultados das loterias, sempre atualizados</h1>
+    <p class="subtitulo">Confira os últimos concursos, prêmios estimados e próximos sorteios da Mega-Sena, Lotofácil, Quina e outras modalidades.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-principal" href="#resultados">Ver resultados</a>
+      <a class="btn btn-secundario" href="https://loteriasonline.caixa.gov.br/" target="_blank" rel="noopener noreferrer">Apostar com Pix no site oficial</a>
+    </div>
+    <p id="status-api" class="status-api" role="status">Buscando os resultados mais recentes…</p>
+  </section>
+
+  <section id="resultados" aria-labelledby="titulo-resultados">
+    <div class="secao-cabecalho">
+      <h2 id="titulo-resultados">Últimos resultados</h2>
+      <button id="btn-atualizar" class="btn btn-secundario btn-pequeno" type="button">Atualizar agora</button>
+    </div>
+    <div id="grade-jogos" class="grade-jogos"></div>
+    <p class="nota">Os dados são consultados no serviço público de resultados das Loterias Caixa. Em caso de divergência, vale sempre o resultado oficial publicado pela Caixa.</p>
+  </section>
+
+  <section id="conferidor" class="painel" aria-labelledby="titulo-conferidor">
+    <h2 id="titulo-conferidor">Conferidor de jogo</h2>
+    <p>Escolha a modalidade, digite os números do seu jogo separados por espaço ou vírgula e compare com o último concurso carregado acima.</p>
+    <div class="form-linha">
+      <label>Modalidade
+        <select id="conf-jogo"></select>
+      </label>
+      <label class="cresce">Seus números
+        <input id="conf-numeros" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 04 08 15 16 23 42">
+      </label>
+      <button id="btn-conferir" class="btn btn-principal" type="button">Conferir</button>
+    </div>
+    <div id="conf-resultado" class="resultado-ferramenta" role="status"></div>
+  </section>
+
+  <section id="gerador" class="painel" aria-labelledby="titulo-gerador">
+    <h2 id="titulo-gerador">Gerador de números</h2>
+    <p>Gere uma combinação aleatória para a modalidade escolhida. É só uma sugestão: nenhum gerador aumenta suas chances de ganhar.</p>
+    <div class="form-linha">
+      <label>Modalidade
+        <select id="ger-jogo"></select>
+      </label>
+      <button id="btn-gerar" class="btn btn-principal" type="button">Gerar números</button>
+      <button id="btn-copiar" class="btn btn-secundario" type="button">Copiar</button>
+    </div>
+    <div id="ger-resultado" class="resultado-ferramenta" role="status"></div>
+  </section>
+
+  <section class="painel jogo-responsavel" aria-labelledby="titulo-responsavel">
+    <h2 id="titulo-responsavel">Jogo responsável</h2>
+    <p>Loteria é entretenimento, não fonte de renda. Aposte somente o que você pode perder, nunca com dinheiro de contas essenciais e apenas se tiver 18 anos ou mais. Se o jogo deixou de ser diversão, procure ajuda e faça uma pausa.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape-interno">
+    <p><strong>Jogos da Loterias Brasileira</strong> — site informativo, sem vínculo com a Caixa Econômica Federal. Nomes das modalidades pertencem aos seus respectivos titulares.</p>
+    <nav aria-label="Links legais">
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="https://loteriasonline.caixa.gov.br/" target="_blank" rel="noopener noreferrer">Site oficial das Loterias Caixa</a>
+    </nav>
+    <p class="idade">Proibido para menores de 18 anos.</p>
+  </div>
+</footer>
+
+<div id="modal-login" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+  <div class="modal-caixa">
+    <button id="btn-fechar-login" class="modal-fechar" type="button" aria-label="Fechar">×</button>
+    <h2 id="titulo-login">Entrar na sua conta</h2>
+    <p id="login-aviso" class="login-aviso" hidden></p>
+    <button id="btn-google" class="btn btn-google" type="button">Continuar com Google</button>
+    <div class="divisor"><span>ou com e-mail e senha</span></div>
+    <form id="form-login" autocomplete="on">
+      <label>E-mail
+        <input id="login-email" type="email" autocomplete="email" required>
+      </label>
+      <label>Senha
+        <input id="login-senha" type="password" autocomplete="current-password" minlength="8" required>
+      </label>
+      <button class="btn btn-principal btn-bloco" type="submit">Entrar</button>
+    </form>
+    <div class="login-links">
+      <button id="btn-cadastrar" class="link-botao" type="button">Criar conta</button>
+      <button id="btn-recuperar" class="link-botao" type="button">Esqueci minha senha</button>
+    </div>
+    <p id="login-status" class="login-status" role="status"></p>
+    <p class="nota">Ao entrar, você concorda com os <a href="termos.html">Termos de Uso</a> e a <a href="privacidade.html">Política de Privacidade</a>. Nunca pedimos sua senha da Caixa ou dados bancários.</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
